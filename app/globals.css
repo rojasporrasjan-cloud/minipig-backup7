@@ -1,0 +1,151 @@
+/* =============================
+   Tailwind v4 (Next + @tailwindcss/postcss)
+   ============================= */
+   @import "tailwindcss";
+
+   /* ===== Tema Mini Pig (tokens v4) ===== */
+   @theme {
+     /* Colores de marca */
+     --color-brand-background: #FFF9F5;
+     --color-brand-dark: #4F342B;
+     --color-brand-text-muted: #8D7B75;
+   
+     --color-brand-pink: #F78CB6;
+     --color-brand-pink-light: #FFDDEE;
+     --color-brand-pink-dark: #E0729A;
+   
+     --color-brand-surface: #FFFFFF;
+     --color-brand-border: #FBE9E4;
+   
+     /* Accento café (por si lo usas en otros botones) */
+     --color-brand-accent: #8B5E34;
+     --color-brand-accent-hover: #6F4421;
+   
+     /* Sombras usadas en botones */
+     --shadow-button-primary: 0 4px 20px -2px rgb(247 140 182 / 40%);
+     --shadow-button-primary-hover: 0 6px 25px -2px rgb(224 114 154 / 50%);
+   
+     /* Tipografía */
+     --font-sans: var(--font-poppins), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+   }
+   
+   /* ===== Base ===== */
+   @layer base {
+     /* Seguridad si algún día desactivas preflight */
+     h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+     p, h1, h2, h3, h4, h5, h6, ul, ol { margin: 0; }
+   
+     body {
+       background: var(--color-brand-background);
+       color: var(--color-brand-dark);
+       font-family: var(--font-sans);
+       -webkit-font-smoothing: antialiased;
+       -moz-osx-font-smoothing: grayscale;
+     }
+   
+     a { color: var(--color-brand-pink); }
+     a:hover { color: var(--color-brand-pink-dark); }
+   
+     ::selection {
+       background: #E9D8C9;
+       color: var(--color-brand-dark);
+     }
+   }
+   
+   /* ===== Componentes (compatibles con v4) ===== */
+   @layer components {
+     /* Botón base */
+     .btn {
+       @apply inline-flex items-center justify-center font-semibold rounded-md transition
+              focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+     }
+   
+     /* Primario rosa (píldora) */
+     .btn-pig {
+       @apply inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold
+              focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-pink focus-visible:ring-offset-2;
+       background-color: var(--color-brand-pink);
+       color: white;
+       box-shadow: var(--shadow-button-primary);
+     }
+     .btn-pig:hover {
+       background-color: var(--color-brand-pink-dark);
+       box-shadow: var(--shadow-button-primary-hover);
+     }
+     .btn-pig:active { transform: scale(.98); }
+   
+     /* Secundario outline suave (para "Ingresar" si lo usas) */
+     .btn-outline-pig {
+       @apply inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium
+              focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-pink focus-visible:ring-offset-2;
+       background: white;
+       color: var(--color-brand-dark);
+       border: 1px solid var(--color-brand-border);
+     }
+     .btn-outline-pig:hover {
+       background: var(--color-brand-pink-light);
+       color: var(--color-brand-pink-dark);
+     }
+   
+     /* Botón/área de WhatsApp (el ícono en sí trae el color oficial) */
+     .btn-wa {
+       @apply inline-flex items-center justify-center rounded-full h-10 w-10
+              focus:outline-none focus-visible:ring-2 focus-visible:ring-green-400 focus-visible:ring-offset-2;
+       background: transparent; /* el color lo pone el SVG */
+     }
+     .btn-wa:hover { background: rgba(0,0,0,.05); }
+   
+     /* Píldoras navegación (si las quisieras) */
+     .chip-nav {
+       @apply rounded-full px-3 py-1.5 text-sm font-medium transition-colors;
+     }
+   
+     /* Card */
+     .card {
+       @apply rounded-xl p-4 shadow-sm transition border bg-white/90;
+       border-color: var(--color-brand-border);
+     }
+     .card:hover {
+       transform: translateY(-4px);
+       box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+     }
+   
+     /* Input */
+     .input-style {
+       @apply block w-full rounded-md border-gray-300 py-2 px-3 text-sm text-gray-900 shadow-sm
+              focus:outline-none focus:ring-1 focus:ring-brand-pink focus:border-brand-pink
+              disabled:cursor-not-allowed disabled:bg-gray-100 disabled:opacity-70;
+     }
+   
+     /* Fondo glass del navbar al hacer scroll (rosado suave) */
+     .nav-glass {
+       @apply backdrop-blur-md border-b;
+       border-color: var(--color-brand-border);
+       /* Tinte rosado-crema con transparencia */
+       background: color-mix(in oklab, #FFF2F6 70%, transparent);
+       /* Sutil degradé Mini Pig */
+       background-image: linear-gradient(180deg, rgba(255, 221, 238, 0.45), rgba(255, 249, 245, 0.25));
+       box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+     }
+   
+     /* Fondos de página */
+     .page-gradient-rose {
+       background-image: radial-gradient(ellipse at top, #FFE6EE, #FFF5F7, #FFFDFB);
+     }
+     .page-gradient-mint {
+       background-image: radial-gradient(ellipse at top, #E9FFF4, #F5FFFB, #FDFFFE);
+     }
+     .page-gradient-peach {
+       background: linear-gradient(to bottom right, #ffe5d9, #ffd6e0);
+     }
+   }
+   
+   /* ===== Animaciones ===== */
+   @layer utilities {
+     @keyframes slide-down-fade {
+       from { opacity: 0; transform: translateY(-6px); }
+       to   { opacity: 1; transform: translateY(0); }
+     }
+     .animate-slide-down-fade { animation: slide-down-fade 160ms ease-out forwards; }
+   }
+   
